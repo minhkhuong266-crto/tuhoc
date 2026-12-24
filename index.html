@@ -2545,9 +2545,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 setTimeout(()=>{try{applyBrand()}catch(e){}},0);
 /* ---------- Hình minh họa thay emoji ---------- */
 let EMJ=null;const EMRE=/(?:[☀-➿⭐⭕⌚⌛⏰-⏺]|[\uD83C-\uD83E][\uDC00-\uDFFF])️?/g;
-fetch('img/e/index.json').then(r=>r.json()).then(j=>{EMJ=new Set(j);emjApply(document.getElementById('main'))}).catch(()=>{EMJ=new Set()});
+let EMP={};fetch('img/e/pack.json').then(r=>r.json()).then(j=>{EMP=j;EMJ=new Set(Object.keys(j));emjApply(document.getElementById('main'))}).catch(()=>{EMJ=new Set()});
 const cpOf=e=>[...e.replace(/️/g,'')].map(c=>c.codePointAt(0).toString(16)).join('-');
-function emjSrc(e){const cp=cpOf(e);if(cp==='1f42f')return 'img/e/'+BR()+'-face.webp';return EMJ&&EMJ.has(cp)?'img/e/'+cp+'.webp':null}
+function emjSrc(e){const cp=cpOf(e);if(cp==='1f42f')return 'img/e/'+BR()+'-face.webp';return EMJ&&EMJ.has(cp)?EMP[cp]:null}
 function emjApply(root){if(!EMJ||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while((n=w.nextNode())){EMRE.lastIndex=0;if(EMRE.test(n.nodeValue))L.push(n)}
  for(const x of L){const p=x.parentElement;if(!p||p.closest('textarea,script,style,option,title,.noemj'))continue;const s=x.nodeValue;EMRE.lastIndex=0;let m,last=0,hit=false;const f=document.createDocumentFragment();
   while((m=EMRE.exec(s))){const src=emjSrc(m[0]);if(!src)continue;hit=true;if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));const im=document.createElement('img');im.src=src;im.alt=m[0];im.className='emj';im.draggable=false;f.appendChild(im);last=m.index+m[0].length}
