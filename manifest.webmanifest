@@ -1,7 +1,7 @@
 {
  "name": "Tự học Ngoại ngữ",
  "short_name": "Tự học NN",
- "description": "Học tiếng Trung (HSK 1–9) và tiếng Anh (A1–C1) cùng Rồng Con.",
+ "description": "Học tiếng Trung (HSK 1–9), tiếng Anh (A1–C1) và tiếng Nhật (JLPT N5–N1) cùng Rồng Con, Hổ Con, Khỉ Con.",
  "lang": "vi",
  "start_url": "./index.html",
  "scope": "./",
